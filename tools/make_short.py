@@ -572,6 +572,7 @@ def main():
     ch = crop["h"]
     cw = round(ch * W / VIDEO_H) // 2 * 2
     inputs, filters, labels, n = [], [], [], 0
+    durs = []  # 컷마다 길이 (부드러운 전환 계산용)
     cuts_of, width_of = {}, {}
     for seg in timeline:
         d = seg["end"] - seg["start"]
@@ -628,7 +629,7 @@ def main():
                     f"[{n}:v]crop={cw_c}:{ch_c}:{x}:{c.get('y', crop['y'])},scale={W}:{VIDEO_H}:flags=lanczos,"
                     f"fps={FPS},setsar=1,tpad=stop_mode=clone:stop_duration=3,trim=duration={cd:.3f},"
                     f"setpts=PTS-STARTPTS[v{n}]")
-                labels.append(f"[v{n}]")
+                labels.append(f"[v{n}]"); durs.append(cd)
                 n += 1
                 continue
             # 클립이 문장보다 짧으면 끝 프레임을 늘린다 (원본을 클립 끝 너머까지 읽으면 다음 장면이 섞임)
@@ -663,7 +664,7 @@ def main():
                     f"zoompan=z='1+{c.get('zoom', 0.08)}*on/{frames}':d={frames}:"
                     f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={W * SS}x{VIDEO_H * SS}:fps={FPS},scale={W}:{VIDEO_H}:flags=area,"
                     f"trim=duration={cd:.3f},setpts=PTS-STARTPTS[v{n}]")
-                labels.append(f"[v{n}]")
+                labels.append(f"[v{n}]"); durs.append(cd)
                 n += 1
                 continue
             if c.get("still"):
@@ -676,7 +677,7 @@ def main():
                     f"zoompan=z='1+{c.get('zoom', 0.08)}*on/{frames}':d={frames}:"
                     f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={W * SS}x{VIDEO_H * SS}:fps={FPS},scale={W}:{VIDEO_H}:flags=area,"
                     f"trim=duration={cd:.3f},setpts=PTS-STARTPTS[v{n}]")
-                labels.append(f"[v{n}]")
+                labels.append(f"[v{n}]"); durs.append(cd)
                 n += 1
                 continue
             inputs += ["-ss", f"{vs:.3f}", "-t", f"{vd:.3f}", "-i", src]
@@ -693,7 +694,7 @@ def main():
                     f"gblur=sigma=24,eq=brightness=-0.12[bg{n}];"
                     f"[f{n}]scale={W}:{VIDEO_H}:force_original_aspect_ratio=decrease:flags=lanczos[fg{n}];"
                     f"[bg{n}][fg{n}]overlay=(W-w)/2:(H-h)/2,setsar=1[v{n}]")
-                labels.append(f"[v{n}]")
+                labels.append(f"[v{n}]"); durs.append(cd)
                 n += 1
                 continue
             slow = f"setpts=(PTS-STARTPTS)/{sp},fps={FPS}," if sp != 1.0 else ""
@@ -711,12 +712,26 @@ def main():
                 f"fps={FPS},setsar=1,tpad=start_mode=clone:start_duration={lead / sp:.3f}:stop_mode=clone:stop_duration=3,"
                 f"trim=duration={cd:.3f},"
                 f"setpts=PTS-STARTPTS[v{n}]")
-            labels.append(f"[v{n}]")
+            labels.append(f"[v{n}]"); durs.append(cd)
             n += 1
     # 아이보리 스타일은 영상 아래 띠도 위 제목 띠와 같은 아이보리로 채운다 (2026-10-22 이호준)
     bg = "black" if spec.get("title_style", "ivory") == "classic" else "0x%02X%02X%02X" % IVORY["bg"]
-    filters.append("".join(labels) + f"concat=n={n}:v=1:a=0,"
-                   f"pad={W}:{H}:0:{VIDEO_Y}:{bg},scale={OW}:{OH}:flags=lanczos,setsar=1[cut]")
+    # "dissolve": 0.25 → 컷과 컷 사이를 짧게 겹쳐 부드럽게 넘긴다 (2026-12-01 이호준: 화면 전환이 너무 휙 넘어감).
+    # 다음 컷은 원래 시작 시각에 서서히 나타나고, 앞 컷은 마지막 프레임을 dissolve초 늘려 겹친다 → 전체 길이·소리 싱크 그대로
+    dz = spec.get("dissolve", 0)
+    if dz and n > 1:
+        for i in range(n - 1):
+            filters.append(f"{labels[i]}tpad=stop_mode=clone:stop_duration={dz:.3f}[w{i}]")
+        cur, off = "[w0]", 0.0
+        for i in range(1, n):
+            off += durs[i - 1]
+            src_i = f"[w{i}]" if i < n - 1 else labels[i]
+            filters.append(f"{cur}{src_i}xfade=transition=fade:duration={dz:.3f}:offset={off:.3f}[x{i}]")
+            cur = f"[x{i}]"
+        filters.append(f"{cur}pad={W}:{H}:0:{VIDEO_Y}:{bg},scale={OW}:{OH}:flags=lanczos,setsar=1[cut]")
+    else:
+        filters.append("".join(labels) + f"concat=n={n}:v=1:a=0,"
+                       f"pad={W}:{H}:0:{VIDEO_Y}:{bg},scale={OW}:{OH}:flags=lanczos,setsar=1[cut]")
     ass = work / "overlay.ass"
     ass.write_text(build_ass(spec, timeline, total), encoding="utf-8")
     classic = spec.get("title_style", "ivory") == "classic"
