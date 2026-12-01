@@ -1,5 +1,5 @@
 {
- "name": "선우용여 아침습관 3가지 v2",
+ "name": "선우용여 아침습관 3가지 v3",
  "source": "/mnt/project-files/따라하면 인생이 바뀌는 81세 선우용여의 아침루틴 최초공개 (유퀴즈 선우용녀).mp4",
  "title_style": "classic",
  "title": [
@@ -24,7 +24,7 @@
  "title_size2": 74,
  "crop": {
   "y": 0,
-  "h": 560
+  "h": 515
  },
  "caption_y": 985,
  "segments": [
@@ -68,7 +68,7 @@
      "end": 104.95,
      "speed": 0.86,
      "x": "track",
-     "track_off": 8
+     "track_off": 20
     }
    ]
   },
@@ -209,7 +209,7 @@
     {
      "start": 489.0,
      "end": 491.5,
-     "x": 640
+     "x": 675
     },
     {
      "start": 491.5,
