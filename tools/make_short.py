@@ -726,7 +726,15 @@ def main():
     # "dissolve": 0.25 → 컷과 컷 사이를 짧게 겹쳐 부드럽게 넘긴다 (2026-12-01 이호준: 화면 전환이 너무 휙 넘어감).
     # 다음 컷은 원래 시작 시각에 서서히 나타나고, 앞 컷은 마지막 프레임을 dissolve초 늘려 겹친다 → 전체 길이·소리 싱크 그대로
     dz = spec.get("dissolve", 0)
+    # "sharpen": true → 저화질(720p·저비트레이트) 원본을 크게 확대할 때 블록 노이즈를 살짝 눌러 주고 윤곽을 또렷하게
+    # (2026-12-03 이호준 "화질은 이게 최선이야?"). 문자열이면 그 ffmpeg 필터를 그대로 쓴다.
+    sh = spec.get("sharpen")
+    post = "" if not sh else "," + (sh if isinstance(sh, str) else "hqdn3d=1.2:1.2:4:4,unsharp=5:5:0.9:5:5:0.0")
     if dz and n > 1:
+        # 사진·정지 화면(zoompan) 컷은 시간축이 달라 xfade가 영상을 거기서 끊어 버린다 → 모든 컷의 시간축을 맞춘다
+        for i in range(n):
+            filters.append(f"{labels[i]}fps={FPS},settb=1/{FPS},setpts=N/({FPS}*TB)[u{i}]")
+        labels = [f"[u{i}]" for i in range(n)]
         for i in range(n - 1):
             filters.append(f"{labels[i]}tpad=stop_mode=clone:stop_duration={dz:.3f}[w{i}]")
         cur, off = "[w0]", 0.0
@@ -735,10 +743,10 @@ def main():
             src_i = f"[w{i}]" if i < n - 1 else labels[i]
             filters.append(f"{cur}{src_i}xfade=transition=fade:duration={dz:.3f}:offset={off:.3f}[x{i}]")
             cur = f"[x{i}]"
-        filters.append(f"{cur}pad={W}:{H}:0:{VIDEO_Y}:{bg},scale={OW}:{OH}:flags=lanczos,setsar=1[cut]")
+        filters.append(f"{cur}pad={W}:{H}:0:{VIDEO_Y}:{bg},scale={OW}:{OH}:flags=lanczos{post},setsar=1[cut]")
     else:
         filters.append("".join(labels) + f"concat=n={n}:v=1:a=0,"
-                       f"pad={W}:{H}:0:{VIDEO_Y}:{bg},scale={OW}:{OH}:flags=lanczos,setsar=1[cut]")
+                       f"pad={W}:{H}:0:{VIDEO_Y}:{bg},scale={OW}:{OH}:flags=lanczos{post},setsar=1[cut]")
     ass = work / "overlay.ass"
     ass.write_text(build_ass(spec, timeline, total), encoding="utf-8")
     classic = spec.get("title_style", "ivory") == "classic"
