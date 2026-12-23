@@ -1,5 +1,5 @@
 {
- "name": "현관에 이것 보이면 돈이 샙니다 v1",
+ "name": "현관에 이것 보이면 돈이 샙니다 v2",
  "sharpen": true,
  "title_style": "classic",
  "source": "/mnt/project-files/현관에서 보이면 안되는 세 가지_ 사람과 공간 읽기 _ 풍수건축가 박성준.mp4",
@@ -37,11 +37,72 @@
    "type": "original",
    "parts": [
     {
+     "start": 382.6,
+     "end": 389.55,
+     "y": 0,
+     "h": 520,
+     "x": 735
+    }
+   ],
+   "captions": [
+    [
+     382.6,
+     384.4,
+     "돈이 빠져나가는 모양새라서"
+    ],
+    [
+     384.4,
+     387.5,
+     "좋지 않고 안정감도 안 되고"
+    ],
+    [
+     387.5,
+     389.55,
+     "흉하다고 봐요"
+    ]
+   ]
+  },
+  {
+   "text": "현관은 복이 들어오는 첫 자리.",
+   "lines": [
+    "현관은 복이 들어오는 첫 자리"
+   ],
+   "clips": [
+    {
+     "start": 34.3,
+     "end": 36.7,
+     "y": 0,
+     "h": 520,
+     "x": 880
+    }
+   ]
+  },
+  {
+   "text": "그래서 들어서자마자 보이는 게 중요해요.",
+   "lines": [
+    "그래서 들어서자마자",
+    "보이는 게 중요해요"
+   ],
+   "clips": [
+    {
+     "start": 234.0,
+     "end": 237.0,
+     "y": 372,
+     "h": 348,
+     "x": 320
+    }
+   ]
+  },
+  {
+   "type": "original",
+   "parts": [
+    {
      "start": 361.7,
      "end": 367.3,
-     "x": 690,
-     "y": 20,
-     "h": 600
+     "y": 110,
+     "h": 560,
+     "x": 640,
+     "fit": 900
     }
    ],
    "captions": [
@@ -63,47 +124,16 @@
    ]
   },
   {
-   "text": "현관은 복이 들어오는 첫 자리.",
-   "lines": [
-    "현관은 복이 들어오는 첫 자리"
-   ],
-   "clips": [
-    {
-     "image": "/mnt/project-files/assets/stock/entrance/px_9053418.jpg",
-     "start": 0,
-     "end": 2.4,
-     "fx": 0.5,
-     "zoom": 0.06
-    }
-   ]
-  },
-  {
-   "text": "그래서 들어서자마자 보이는 게 중요해요.",
-   "lines": [
-    "그래서 들어서자마자",
-    "보이는 게 중요해요"
-   ],
-   "clips": [
-    {
-     "image": "/mnt/project-files/assets/stock/entrance/px_9011236.jpg",
-     "start": 0,
-     "end": 2.9,
-     "fx": 0.5,
-     "zoom": 0.06
-    }
-   ]
-  },
-  {
    "type": "original",
    "parts": [
     {
      "start": 367.4,
      "end": 374.6,
      "y": 110,
-     "h": 335,
-     "x": 545,
-     "vstart": 368.3,
-     "x_to": 600
+     "h": 430,
+     "x": 620,
+     "fit": 1000,
+     "vstart": 368.3
     }
    ],
    "captions": [
@@ -133,55 +163,13 @@
    ],
    "clips": [
     {
-     "image": "/mnt/project-files/assets/stock/entrance/px_6893088.jpg",
-     "start": 0,
-     "end": 4.3,
-     "fx": 0.5,
-     "zoom": 0.06
+     "start": 361.2,
+     "end": 365.6,
+     "y": 110,
+     "h": 560,
+     "x": 640,
+     "fit": 900
     }
-   ]
-  },
-  {
-   "type": "original",
-   "parts": [
-    {
-     "start": 380.6,
-     "end": 382.0,
-     "image": "/mnt/project-files/assets/stock/entrance/px_6893088.jpg",
-     "fx": 0.5,
-     "zoom": 0.02
-    },
-    {
-     "start": 382.0,
-     "end": 384.4,
-     "y": 0,
-     "h": 520,
-     "x": 625
-    },
-    {
-     "start": 388.1,
-     "end": 389.55,
-     "y": 0,
-     "h": 520,
-     "x": 625
-    }
-   ],
-   "captions": [
-    [
-     380.6,
-     382.0,
-     "풍수적으로 보면"
-    ],
-    [
-     382.0,
-     384.4,
-     "돈이 빠져나가는 모양새라서"
-    ],
-    [
-     388.1,
-     389.55,
-     "흉하다고 봐요"
-    ]
    ]
   },
   {
@@ -191,12 +179,11 @@
    ],
    "clips": [
     {
-     "start": 390.0,
-     "end": 392.3,
-     "y": 110,
-     "h": 335,
-     "x": 600,
-     "x_to": 570
+     "start": 239.5,
+     "end": 241.9,
+     "y": 372,
+     "h": 348,
+     "x": 960
     }
    ]
   },
@@ -204,22 +191,20 @@
    "type": "original",
    "parts": [
     {
-     "start": 391.3,
-     "end": 396.0,
-     "y": 110,
-     "h": 335,
-     "x": 570,
-     "x_to": 500
-    },
-    {
-     "start": 396.0,
+     "start": 389.9,
      "end": 398.85,
-     "image": "/mnt/project-files/assets/stock/entrance/px_8539121.jpg",
-     "fx": 0.5,
-     "zoom": 0.06
+     "y": 110,
+     "h": 430,
+     "x": 620,
+     "fit": 1000
     }
    ],
    "captions": [
+    [
+     389.9,
+     391.3,
+     "이런 경우에는"
+    ],
     [
      391.3,
      393.4,
@@ -244,11 +229,11 @@
    ],
    "clips": [
     {
-     "image": "/mnt/project-files/assets/stock/entrance/px_467459.jpg",
-     "start": 0,
-     "end": 2.6,
-     "fx": 0.5,
-     "zoom": 0.06
+     "start": 90.0,
+     "end": 92.6,
+     "y": 110,
+     "h": 460,
+     "x": 330
     }
    ]
   },
@@ -260,7 +245,7 @@
      "end": 227.0,
      "y": 0,
      "h": 520,
-     "x": "auto"
+     "x": 770
     }
    ],
    "captions": [
@@ -288,11 +273,11 @@
    ],
    "clips": [
     {
-     "image": "/mnt/project-files/assets/stock/entrance/px_6893078.jpg",
-     "start": 0,
-     "end": 2.3,
-     "fx": 0.5,
-     "zoom": 0.06
+     "start": 28.0,
+     "end": 30.4,
+     "y": 40,
+     "h": 500,
+     "x": 900
     }
    ]
   }
