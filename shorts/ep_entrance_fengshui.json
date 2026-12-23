@@ -1,5 +1,5 @@
 {
- "name": "현관에 이것 보이면 돈이 샙니다 v2",
+ "name": "현관에 이것 보이면 돈이 샙니다 v3",
  "sharpen": true,
  "title_style": "classic",
  "source": "/mnt/project-files/현관에서 보이면 안되는 세 가지_ 사람과 공간 읽기 _ 풍수건축가 박성준.mp4",
@@ -37,6 +37,155 @@
    "type": "original",
    "parts": [
     {
+     "start": 205.8,
+     "end": 210.8,
+     "y": 0,
+     "h": 520,
+     "x": 770
+    }
+   ],
+   "captions": [
+    [
+     205.8,
+     207.1,
+     "현관이라는 것은"
+    ],
+    [
+     207.1,
+     209.3,
+     "외부의 최고의 기운"
+    ],
+    [
+     209.3,
+     210.8,
+     "좋은 기운이 들어오는 자리"
+    ]
+   ]
+  },
+  {
+   "text": "현관은 복이 들어오는 첫 자리.",
+   "lines": [
+    "현관은 복이 들어오는 첫 자리"
+   ],
+   "clips": [
+    {
+     "start": 0,
+     "end": 2.5,
+     "image": "/mnt/project-files/assets/stock/entrance/px_9053418.jpg",
+     "fx": 0.5,
+     "zoom": 0.0
+    }
+   ]
+  },
+  {
+   "text": "그래서 들어서자마자 보이는 게 중요해요.",
+   "lines": [
+    "그래서 들어서자마자",
+    "보이는 게 중요해요"
+   ],
+   "clips": [
+    {
+     "start": 0,
+     "end": 2.5,
+     "image": "/mnt/project-files/assets/stock/entrance/px_9011236.jpg",
+     "fx": 0.5,
+     "zoom": 0.0
+    }
+   ]
+  },
+  {
+   "type": "original",
+   "parts": [
+    {
+     "start": 361.7,
+     "end": 367.3,
+     "image": "/mnt/project-files/assets/stock/entrance/px_6893078.jpg",
+     "fx": 0.5,
+     "zoom": 0.0
+    }
+   ],
+   "captions": [
+    [
+     361.7,
+     363.3,
+     "풍수 인테리어에서"
+    ],
+    [
+     363.3,
+     365.1,
+     "현관에서 들어왔을 때"
+    ],
+    [
+     365.1,
+     367.3,
+     "보여서는 안 되는 세 가지"
+    ]
+   ]
+  },
+  {
+   "type": "original",
+   "parts": [
+    {
+     "start": 367.4,
+     "end": 369.55,
+     "image": "/mnt/project-files/assets/stock/entrance/px_9288111.jpg",
+     "fx": 0.5,
+     "zoom": 0.0
+    },
+    {
+     "start": 369.55,
+     "end": 371.95,
+     "image": "/mnt/project-files/assets/stock/entrance/px_6830011.jpg",
+     "fx": 0.5,
+     "zoom": 0.0
+    },
+    {
+     "start": 371.95,
+     "end": 374.6,
+     "image": "/mnt/project-files/assets/stock/entrance/px_6893088.jpg",
+     "fx": 0.5,
+     "zoom": 0.0
+    }
+   ],
+   "captions": [
+    [
+     367.4,
+     369.55,
+     "첫 번째는 부엌"
+    ],
+    [
+     369.55,
+     371.95,
+     "두 번째는 침실"
+    ],
+    [
+     371.95,
+     374.6,
+     "세 번째는 화장실이 보이면 안 돼요"
+    ]
+   ]
+  },
+  {
+   "text": "이 중에서 가장 안 좋은 건, 문 열자마자 변기가 보이는 집이에요.",
+   "lines": [
+    "이 중에서 가장 안 좋은 건,",
+    "문 열자마자",
+    "변기가 보이는 집이에요"
+   ],
+   "clips": [
+    {
+     "start": 0,
+     "end": 2.5,
+     "image": "/mnt/project-files/assets/stock/entrance/px_3150293.jpg",
+     "fx": 0.45,
+     "zoom": 0.0
+    }
+   ]
+  },
+  {
+   "type": "original",
+   "parts": [
+    {
      "start": 382.6,
      "end": 389.55,
      "y": 0,
@@ -63,127 +212,17 @@
    ]
   },
   {
-   "text": "현관은 복이 들어오는 첫 자리.",
-   "lines": [
-    "현관은 복이 들어오는 첫 자리"
-   ],
-   "clips": [
-    {
-     "start": 34.3,
-     "end": 36.7,
-     "y": 0,
-     "h": 520,
-     "x": 710
-    }
-   ]
-  },
-  {
-   "text": "그래서 들어서자마자 보이는 게 중요해요.",
-   "lines": [
-    "그래서 들어서자마자",
-    "보이는 게 중요해요"
-   ],
-   "clips": [
-    {
-     "start": 234.0,
-     "end": 237.0,
-     "y": 372,
-     "h": 348,
-     "x": 320
-    }
-   ]
-  },
-  {
-   "type": "original",
-   "parts": [
-    {
-     "start": 361.7,
-     "end": 367.3,
-     "y": 110,
-     "h": 560,
-     "x": 640,
-     "fit": 900
-    }
-   ],
-   "captions": [
-    [
-     361.7,
-     363.3,
-     "풍수 인테리어에서"
-    ],
-    [
-     363.3,
-     365.1,
-     "현관에서 들어왔을 때"
-    ],
-    [
-     365.1,
-     367.3,
-     "보여서는 안 되는 세 가지"
-    ]
-   ]
-  },
-  {
-   "type": "original",
-   "parts": [
-    {
-     "start": 367.4,
-     "end": 374.6,
-     "y": 110,
-     "h": 430,
-     "x": 620,
-     "fit": 1000,
-     "vstart": 368.3
-    }
-   ],
-   "captions": [
-    [
-     367.4,
-     369.5,
-     "첫 번째는 부엌"
-    ],
-    [
-     369.6,
-     371.9,
-     "두 번째는 침실"
-    ],
-    [
-     372.0,
-     374.6,
-     "세 번째는 화장실이 보이면 안 돼요"
-    ]
-   ]
-  },
-  {
-   "text": "이 중에서 가장 안 좋은 건, 문 열자마자 변기가 보이는 집이에요.",
-   "lines": [
-    "이 중에서 가장 안 좋은 건,",
-    "문 열자마자",
-    "변기가 보이는 집이에요"
-   ],
-   "clips": [
-    {
-     "start": 361.2,
-     "end": 365.6,
-     "y": 110,
-     "h": 560,
-     "x": 640,
-     "fit": 900
-    }
-   ]
-  },
-  {
    "text": "이사 안 가고 바꾸는 방법도 있어요.",
    "lines": [
     "이사 안 가고 바꾸는 방법도 있어요"
    ],
    "clips": [
     {
-     "start": 239.5,
-     "end": 241.9,
-     "y": 372,
-     "h": 348,
-     "x": 960
+     "start": 0,
+     "end": 2.5,
+     "image": "/mnt/project-files/assets/stock/entrance/px_8385162.jpg",
+     "fx": 0.5,
+     "zoom": 0.0
     }
    ]
   },
@@ -192,11 +231,25 @@
    "parts": [
     {
      "start": 389.9,
+     "end": 393.4,
+     "image": "/mnt/project-files/assets/stock/entrance/px_791944.jpg",
+     "fx": 0.5,
+     "zoom": 0.0,
+     "fy": 0.3
+    },
+    {
+     "start": 393.4,
+     "end": 395.55,
+     "image": "/mnt/project-files/assets/stock/entrance/px_8539142.jpg",
+     "fx": 0.5,
+     "zoom": 0.0
+    },
+    {
+     "start": 395.55,
      "end": 398.85,
-     "y": 110,
-     "h": 430,
-     "x": 620,
-     "fit": 1000
+     "image": "/mnt/project-files/assets/stock/entrance/px_8539121.jpg",
+     "fx": 0.5,
+     "zoom": 0.0
     }
    ],
    "captions": [
@@ -212,11 +265,11 @@
     ],
     [
      393.4,
-     395.5,
+     395.55,
      "입구 방향을 틀거나"
     ],
     [
-     395.6,
+     395.55,
      398.85,
      "관엽식물을 두는 것도 방법"
     ]
@@ -229,11 +282,11 @@
    ],
    "clips": [
     {
-     "start": 90.0,
-     "end": 92.6,
-     "y": 110,
-     "h": 460,
-     "x": 330
+     "start": 0,
+     "end": 2.5,
+     "image": "/mnt/project-files/assets/stock/entrance/px_467459.jpg",
+     "fx": 0.5,
+     "zoom": 0.0
     }
    ]
   },
@@ -273,11 +326,11 @@
    ],
    "clips": [
     {
-     "start": 28.0,
-     "end": 30.4,
-     "y": 40,
-     "h": 500,
-     "x": 900
+     "start": 0,
+     "end": 2.5,
+     "image": "/mnt/project-files/assets/stock/entrance/px_2576917.jpg",
+     "fx": 0.3,
+     "zoom": 0.0
     }
    ]
   }
